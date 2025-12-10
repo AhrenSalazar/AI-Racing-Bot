@@ -77,6 +77,8 @@ The agent's behavior was shaped using a dense reward function designed to balanc
 * **Fuzzy/GA:**
 * Attach GeneticManagerFinal to an empty GameObject.
 * Ensure Load From File is checked to use the evolved population.
+* Make sure that you have the fuzzyBot script on the bot.
+* When you download it should be automatic but replace the given code with our GA
 * Press Play.
 
 * **Reinforcement Learning:**

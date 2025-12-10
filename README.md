@@ -74,6 +74,11 @@ The agent's behavior was shaped using a dense reward function designed to balanc
 
 ## Usage Instructions
 
+### Download The Environment
+### [FuzzyLogicSelfDrivingTruck](https://github.com/hinsonan/FuzzyLogicSelfDrivingTruck/tree/master)
+
+
+
 * **Fuzzy/GA:**
 * Attach GeneticManagerFinal to an empty GameObject.
 * Ensure Load From File is checked to use the evolved population.

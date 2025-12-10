@@ -48,60 +48,43 @@ For our third approach, we utilized Reinforcement Learning, specifically Proxima
 
 ## Architecture 
 
-We trained the agent using the RaceTrack behavior with the following hyperparameters defined in NNVehicle.yaml:
+* We trained the agent using the RaceTrack behavior with the following hyperparameters defined in NNVehicle.yaml:
+* Trainer: PPO (Proximal Policy Optimization)
+* Network: 2 Layers with 256 Hidden Units
+* Learning Rate: 0.0003
+* Batch Size: 2048
+* Buffer Size: 20480
+* Time Horizon: 256
+* Max Steps: 10,000,000
+* Beta (Entropy): 1.0e-3 (Encourages exploration)
 
-Trainer: PPO (Proximal Policy Optimization)
-
-Network: 2 Layers with 256 Hidden Units
-
-Learning Rate: 3.0e-4
-
-Batch Size: 2048
-
-Buffer Size: 20480
-
-Time Horizon: 256
-
-Max Steps: 10,000,000
-
-Beta (Entropy): 1.0e-3 (Encourages exploration)
-
-Reward Function
-
+## Reward Function
 The agent's behavior was shaped using a dense reward function designed to balance speed and safety. The logic is implemented in NNVehicle.cs:
 
-Speed Reward: Positive reward proportional to forward velocity.
-
-Survival Bonus: Large reward (+1.0) if the car successfully completes a segment of 30 meters.
-
-Crash Penalty: Large negative penalty (-1.0) for falling off the track or hitting a wall.
-
-Minimum Speed Penalty: A small continuous penalty (-0.005 per frame) if the car drives slower than 15 km/h. This prevents the agent from learning to "park" safely to avoid crashing.
-
-Centering Penalty: Small penalty based on distance from the center line to encourage cleaner driving lines.
-
-Alignment Reward: The speed reward is scaled by the dot product of the car's forward vector and the track's direction, ensuring the car is rewarded only for moving along the track, not drifting sideways.
+* Speed Reward: Positive reward proportional to forward velocity.
+* Survival Bonus: Large reward (+1.0) if the car successfully completes a segment of 30 meters.
+* Crash Penalty: Large negative penalty (-1.0) for falling off the track or hitting a wall.
+* Minimum Speed Penalty: A small continuous penalty (-0.005 per frame) if the car drives slower than 15 km/h. This prevents the agent from learning to "park" safely to avoid crashing.
+* Centering Penalty: Small penalty based on distance from the center line to encourage cleaner driving lines.
+* Alignment Reward: The speed reward is scaled by the dot product of the car's forward vector and the track's direction, ensuring the car is rewarded only for moving along the track, not drifting sideways.
 
 
-The NNVehicle script inherits from the base vehicle class but overrides control for the neural network.
+### The NNVehicle script inherits from the base vehicle class but overrides control for the neural network.
 
 
 ## Usage Instructions
-Fuzzy/GA:
 
-Attach GeneticManagerFinal to an empty GameObject.
+* **Fuzzy/GA:**
+* Attach GeneticManagerFinal to an empty GameObject.
+* Ensure Load From File is checked to use the evolved population.
+* Press Play.
 
-Ensure Load From File is checked to use the evolved population.
+* **Reinforcement Learning:**
+* Attach the final.onx file to the bot as the model and change the model to inference only
 
-Press Play.
+## Conclusion
+* Fuzzy Logic: Provided a stable but unoptimized baseline that could navigate simple sections but struggled with speed.
 
-Reinforcement Learning:
+* Genetic Algorithm: Successfully optimized the fuzzy controller. By evolving the sensitivity parameters, the GA found a configuration that allowed for faster travel significantly outperforming the baseline.
 
-Attach the final.onx file to the bot as the model and change the model to inference only
-
-Conclusion
-Fuzzy Logic: Provided a stable but unoptimized baseline that could navigate simple sections but struggled with speed.
-
-Genetic Algorithm: Successfully optimized the fuzzy controller. By evolving the sensitivity parameters, the GA found a configuration that allowed for faster travel significantly outperforming the baseline.
-
-Reinforcement Learning: Demonstrated the capability to learn complex racing lines from scratch. While it required significantly more training time than the GA tuning process, the RL agent developed a more aggressive driving style unconstrained by human-defined rules.
+* Reinforcement Learning: Demonstrated the capability to learn complex racing lines from scratch. While it required significantly more training time than the GA tuning process, the RL agent developed a more aggressive driving style unconstrained by human-defined rules.

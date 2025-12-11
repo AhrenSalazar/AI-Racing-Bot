@@ -75,7 +75,6 @@ public class GeneticManagerFinal : MonoBehaviour
             for (int i = 0; i < popSize; i++) MakeRandomCar();
         }
         
-        // REPLACED StartCoroutine with a simple delay to let the track load
         Invoke("StartFirstGeneration", 1.0f);
     }
 
@@ -109,7 +108,7 @@ public class GeneticManagerFinal : MonoBehaviour
         return val;
     }
 
-    // New helper to start the loop
+    // start the loop
     void StartFirstGeneration()
     {
         currentCarIndex = 0;
@@ -117,7 +116,7 @@ public class GeneticManagerFinal : MonoBehaviour
         StartNextCar();
     }
 
-    // This function sets up the car (logic moved from RunGeneration)
+    // sets up the car
     void StartNextCar()
     {
         int[] dna = population[currentCarIndex];
@@ -213,7 +212,7 @@ public class GeneticManagerFinal : MonoBehaviour
             }
             else
             {
-                // Generation Complete
+                // Generation done
                 Evolve();
                 SaveData(); 
                 generation++;

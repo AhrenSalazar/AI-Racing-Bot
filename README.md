@@ -1,5 +1,5 @@
 # AI Racing Bot: Genetic Algorithm, & Reinforcement Learning
-## By Ahren Salazar, Yayha Aadan and Nebil Ali
+## By Ahren Salazar, Yahya Aadan and Nebil Ali
 
 This project explores and compares three different AI methodologies for training a self-driving car to navigate a procedural racetrack in Unity. The goal was to evaluate how rule-based systems (Fuzzy Logic), evolutionary optimization (Genetic Algorithms), and reinforcement learning (PPO) perform in a dynamic environment.
 

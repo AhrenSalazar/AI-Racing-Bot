@@ -1,4 +1,4 @@
-# AI Racing Bot: Fuzzy Logic, Genetic Algorithms, & Reinforcement Learning
+# AI Racing Bot: Genetic Algorithm, & Reinforcement Learning
 ## By Ahren Salazar, Yayha Aadan and Nebil Ali
 
 This project explores and compares three different AI methodologies for training a self-driving car to navigate a procedural racetrack in Unity. The goal was to evaluate how rule-based systems (Fuzzy Logic), evolutionary optimization (Genetic Algorithms), and reinforcement learning (PPO) perform in a dynamic environment.
@@ -21,7 +21,7 @@ Our baseline controller is a rule-based system that uses Fuzzy Logic to interpre
 
 ## 2. Genetic Algorithm (GA)
 
-To improve upon the manually tuned Fuzzy Bot, we implemented a **Genetic Algorithm** to evolve the controller's sensitivity. The GA treats the car's control parameters as DNA and evolves them over generations to find the optimal configuration.
+To improve upon the manually tuned Fuzzy Bot, we implemented a **Genetic Algorithm** to evolve the controller's sensitivity. The GA treats the car's control parameters as bits and evolves them over generations to find the optimal configuration.
 
 ### How it Works
 * **Genome Representation:** Each bot has a "DNA" string of 16 bits.
@@ -30,16 +30,16 @@ To improve upon the manually tuned Fuzzy Bot, we implemented a **Genetic Algorit
     * *Mapping:* These binary values are converted to floating-point multipliers (e.g., `0.5x` to `1.5x`).
 * **Fitness Function:** `Fitness = Distance Traveled`.
     * Bots are given a **2-minute** time limit.
-    * **Crash Penalty:** If a bot hits a wall or falls off the track, its fitness score is **halved**. This strongly incentivizes safety alongside speed.
+    * **Crash Penalty:** If a bot hits falls off the track, its fitness score is **halved**. This strongly incentivizes safety alongside speed.
     * **Stall Check:** Bots that fail to move at least 3 meters in the first 15 seconds are killed immediately to save training time.
 * **Evolutionary Process:**
     * **Elitism:** The single best bot from each generation is copied automatically to the next generation to prevent regression.
     * **Selection:** We use **Roulette Wheel Selection**, where the probability of being chosen as a parent is proportional to fitness.
     * **Crossover:** We use single-point crossover to combine the bits of two parents.
-    * **Mutation:** There is a 5% chance for any bit to flip (0 to 1), introducing random variation to escape local maxima.
+    * **Mutation:** There is a 5% chance for any bit to flip (0 to 1), introducing random variation to escape a potential local maxima.
 
 ### Key Code: Genetic Manager
-The GeneticManagerFinal.cs script handles the population management, evaluation loop, and breeding. It includes logic to handle procedural track generation by snapping cars to valid track segments.
+The GeneticManagerFinal.cs script handles the population management, evaluation loop, and breeding. It includes logic to handle procedural track generation by snapping cars to valid track segments which is given in the AIVehicalNN but was lost when training the GA.
 
 
 ## 3. Reinforcement Learning (RL) with PPO
@@ -63,7 +63,7 @@ The agent's behavior was shaped using a dense reward function designed to balanc
 
 * Speed Reward: Positive reward proportional to forward velocity.
 * Survival Bonus: Large reward (+1.0) if the car successfully completes a segment of 30 meters.
-* Crash Penalty: Large negative penalty (-1.0) for falling off the track or hitting a wall.
+* Crash Penalty: Large negative penalty (-1.0) for falling off the track.
 * Minimum Speed Penalty: A small continuous penalty (-0.005 per frame) if the car drives slower than 15 km/h. This prevents the agent from learning to "park" safely to avoid crashing.
 * Centering Penalty: Small penalty based on distance from the center line to encourage cleaner driving lines.
 * Alignment Reward: The speed reward is scaled by the dot product of the car's forward vector and the track's direction, ensuring the car is rewarded only for moving along the track, not drifting sideways.
